@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.demo.mapper.UserMapper">
+
+    <resultMap id="BaseResultMap" type="com.demo.entity.User">
+        <id column="user_id" property="userId"/>
+        <result column="username" property="username"/>
+        <result column="password" property="password"/>
+        <result column="email" property="email"/>
+        <result column="phone" property="phone"/>
+        <result column="register_date" property="registerDate"/>
+        <result column="user_level" property="userLevel"/>
+        <result column="card_id" property="cardId"/>
+    </resultMap>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM users WHERE user_id = #{userId}
+    </select>
+
+    <select id="selectByUsername" resultMap="BaseResultMap">
+        SELECT * FROM users WHERE username = #{username}
+    </select>
+
+    <insert id="insert" parameterType="com.demo.entity.User" useGeneratedKeys="true" keyProperty="userId">
+        INSERT INTO users (username, password, email, phone, register_date, user_level, card_id)
+        VALUES (#{username}, #{password}, #{email}, #{phone}, #{registerDate}, #{userLevel},cardId)
+    </insert>
+
+    <update id="update" parameterType="com.demo.entity.User">
+        UPDATE users
+        <set>
+            <if test="email != null">email = #{email},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="userLevel != null">user_level = #{userLevel},</if>
+            <if test="cardId != null">card_id = #{cardId},</if>
+        </set>
+        WHERE user_id = #{userId}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM users WHERE user_id = #{userId}
+    </delete>
+
+</mapper>

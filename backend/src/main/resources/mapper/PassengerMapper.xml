@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.demo.mapper.PassengerMapper">
+
+    <resultMap id="BaseResultMap" type="com.demo.entity.Passenger">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="passenger_name" property="passengerName"/>
+        <result column="id_card" property="idCard"/>
+        <result column="passenger_phone" property="passengerPhone"/>
+        <result column="passenger_email" property="passengerEmail"/>
+    </resultMap>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM passengers WHERE id = #{id}
+    </select>
+
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        SELECT * FROM passengers WHERE user_id = #{userId}
+    </select>
+
+    <insert id="insert" parameterType="com.demo.entity.Passenger" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO passengers (user_id, passenger_name, id_card, passenger_phone, passenger_email)
+        VALUES (#{userId}, #{passengerName}, #{idCard}, #{passengerPhone}, #{passengerEmail})
+    </insert>
+
+    <update id="update" parameterType="com.demo.entity.Passenger">
+        UPDATE passengers
+        <set>
+            <if test="passengerName != null">passenger_name = #{passengerName},</if>
+            <if test="idCard != null">id_card = #{idCard},</if>
+            <if test="passengerPhone != null">passenger_phone = #{passengerPhone},</if>
+            <if test="passengerEmail != null">passenger_email = #{passengerEmail},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM passengers WHERE id = #{id}
+    </delete>
+
+</mapper>

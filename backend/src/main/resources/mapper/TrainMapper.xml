@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.demo.mapper.TrainMapper">
+
+    <resultMap id="BaseResultMap" type="com.demo.entity.Train">
+        <id column="train_id" property="trainId"/>
+        <result column="train_number" property="trainNumber"/>
+        <result column="train_type" property="trainType"/>
+        <result column="departure_station" property="departureStation"/>
+        <result column="arrival_station" property="arrivalStation"/>
+        <result column="departure_time" property="departureTime"/>
+        <result column="arrival_time" property="arrivalTime"/>
+        <result column="duration" property="duration"/>
+        <result column="seat_types_json" property="seatTypesJson"/>
+        <result column="max_capacity" property="maxCapacity"/>
+        <result column="current_status" property="currentStatus"/>
+    </resultMap>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM trains WHERE train_id = #{trainId}
+    </select>
+
+    <select id="selectByTrainNumber" resultMap="BaseResultMap">
+        SELECT * FROM trains WHERE train_number = #{trainNumber}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM trains ORDER BY departure_time
+    </select>
+
+    <select id="selectByQuery" resultMap="BaseResultMap">
+        SELECT * FROM trains
+        <where>
+            <if test="departureStation != null and departureStation != ''">
+                AND departure_station LIKE CONCAT('%', #{departureStation}, '%')
+            </if>
+            <if test="arrivalStation != null and arrivalStation != ''">
+                AND arrival_station LIKE CONCAT('%', #{arrivalStation}, '%')
+            </if>
+            <if test="trainType != null and trainType != ''">
+                AND train_type = #{trainType}
+            </if>
+            <if test="departureDate != null">
+                AND DATE(departure_time) = DATE(#{departureDate})
+            </if>
+        </where>
+        ORDER BY departure_time
+    </select>
+
+    <insert id="insert" parameterType="com.demo.entity.Train" useGeneratedKeys="true" keyProperty="trainId">
+        INSERT INTO trains (train_number, train_type, departure_station, arrival_station,
+                           departure_time, arrival_time, duration, seat_types_json, max_capacity, current_status)
+        VALUES (#{trainNumber}, #{trainType}, #{departureStation}, #{arrivalStation},
+                #{departureTime}, #{arrivalTime}, #{duration}, #{seatTypesJson}, #{maxCapacity}, #{currentStatus})
+    </insert>
+
+    <update id="update" parameterType="com.demo.entity.Train">
+        UPDATE trains
+        <set>
+            <if test="trainType != null">train_type = #{trainType},</if>
+            <if test="departureStation != null">departure_station = #{departureStation},</if>
+            <if test="arrivalStation != null">arrival_station = #{arrivalStation},</if>
+            <if test="departureTime != null">departure_time = #{departureTime},</if>
+            <if test="arrivalTime != null">arrival_time = #{arrivalTime},</if>
+            <if test="duration != null">duration = #{duration},</if>
+            <if test="seatTypesJson != null">seat_types_json = #{seatTypesJson},</if>
+            <if test="maxCapacity != null">max_capacity = #{maxCapacity},</if>
+            <if test="currentStatus != null">current_status = #{currentStatus},</if>
+        </set>
+        WHERE train_id = #{trainId}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM trains WHERE train_id = #{trainId}
+    </delete>
+
+</mapper>

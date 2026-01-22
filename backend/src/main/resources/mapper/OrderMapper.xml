@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.demo.mapper.OrderMapper">
+
+    <resultMap id="BaseResultMap" type="com.demo.entity.Order">
+        <id column="order_id" property="orderId"/>
+        <result column="user_id" property="userId"/>
+        <result column="train_id" property="trainId"/>
+        <result column="passenger_id" property="passengerId"/>
+        <result column="train_number" property="trainNumber"/>
+        <result column="departure_station" property="departureStation"/>
+        <result column="arrival_station" property="arrivalStation"/>
+        <result column="departure_time" property="departureTime"/>
+        <result column="order_time" property="orderTime"/>
+        <result column="order_status" property="orderStatus"/>
+        <result column="total_amount" property="totalAmount"/>
+        <result column="passenger_name" property="passengerName"/>
+        <result column="seat_number" property="seatNumber"/>
+        <result column="seat_type" property="seatType"/>
+        <result column="arrival_time" property="arrivalTime"/>
+    </resultMap>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM orders WHERE order_id = #{orderId}
+    </select>
+
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        SELECT * FROM orders WHERE user_id = #{userId} ORDER BY order_time DESC
+    </select>
+
+    <insert id="insert" parameterType="com.demo.entity.Order" useGeneratedKeys="true" keyProperty="orderId">
+        INSERT INTO orders (user_id, train_id, passenger_id, train_number, departure_station, arrival_station,
+                           departure_time, order_time, order_status, total_amount, passenger_name, seat_number, seat_type,arrival_time)
+        VALUES (#{userId}, #{trainId}, #{passengerId}, #{trainNumber}, #{departureStation}, #{arrivalStation},
+                #{departureTime}, #{orderTime}, #{orderStatus}, #{totalAmount}, #{passengerName}, #{seatNumber}, #{seatType},#{arrivalTime})
+    </insert>
+
+    <update id="update" parameterType="com.demo.entity.Order">
+        UPDATE orders
+        <set>
+            <if test="orderStatus != null">order_status = #{orderStatus},</if>
+            <if test="seatNumber != null">seat_number = #{seatNumber},</if>
+        </set>
+        WHERE order_id = #{orderId}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM orders WHERE order_id = #{orderId}
+    </delete>
+
+</mapper>

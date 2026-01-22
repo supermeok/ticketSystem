@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.demo.mapper.StationMapper">
+
+    <resultMap id="BaseResultMap" type="com.demo.entity.Station">
+        <id column="station_id" property="stationId"/>
+        <result column="station_name" property="stationName"/>
+        <result column="city" property="city"/>
+    </resultMap>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM station WHERE station_id = #{stationId}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM station ORDER BY station_id
+    </select>
+
+    <insert id="insert" parameterType="com.demo.entity.Station" useGeneratedKeys="true" keyProperty="stationId">
+        INSERT INTO station (station_name, city)
+        VALUES (#{stationName}, #{city})
+    </insert>
+
+    <update id="update" parameterType="com.demo.entity.Station">
+        UPDATE station
+        SET station_name = #{stationName}, city = #{city}
+        WHERE station_id = #{stationId}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM station WHERE station_id = #{stationId}
+    </delete>
+
+</mapper>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.demo.mapper.TrainScheduleMapper">
+
+    <resultMap id="BaseResultMap" type="com.demo.entity.TrainSchedule">
+        <id column="schedule_id" property="scheduleId"/>
+        <result column="train_id" property="trainId"/>
+        <result column="station_id" property="stationId"/>
+        <result column="station_name" property="stationName"/>
+        <result column="arrival_time" property="arrivalTime"/>
+        <result column="departure_time" property="departureTime"/>
+        <result column="stop_duration" property="stopDuration"/>
+        <result column="station_order" property="stationOrder"/>
+    </resultMap>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM train_schedule WHERE schedule_id = #{scheduleId}
+    </select>
+
+    <select id="selectByTrainId" resultMap="BaseResultMap">
+        SELECT * FROM train_schedule WHERE train_id = #{trainId} ORDER BY station_order
+    </select>
+
+    <insert id="insert" parameterType="com.demo.entity.TrainSchedule" useGeneratedKeys="true" keyProperty="scheduleId">
+        INSERT INTO train_schedule (train_id, station_id, station_name, arrival_time, departure_time, stop_duration, station_order)
+        VALUES (#{trainId}, #{stationId}, #{stationName}, #{arrivalTime}, #{departureTime}, #{stopDuration}, #{stationOrder})
+    </insert>
+
+    <update id="update" parameterType="com.demo.entity.TrainSchedule">
+        UPDATE train_schedule
+        <set>
+            <if test="arrivalTime != null">arrival_time = #{arrivalTime},</if>
+            <if test="departureTime != null">departure_time = #{departureTime},</if>
+            <if test="stopDuration != null">stop_duration = #{stopDuration},</if>
+        </set>
+        WHERE schedule_id = #{scheduleId}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM train_schedule WHERE schedule_id = #{scheduleId}
+    </delete>
+
+</mapper>
