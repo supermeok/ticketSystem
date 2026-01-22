@@ -1,0 +1,2 @@
+# ticketSystem
+这是一款面向乘客的铁路购票系统，前端主要基于vue3+pinia+element-puls搭建，后端采用springboot3+mybatis，使用mysql作为数据存储，redis作车次查询以及登录状态的的缓存，车票查询使用redis+elasticsearch二级缓存架构。系统整体支持登录登出、车票查询及购买、乘车人管理、订单管理、车票管理等功能
